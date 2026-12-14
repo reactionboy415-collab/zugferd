@@ -290,9 +290,10 @@ class ZugferdPdfWriter extends PdfFpdi
             $md = @date('YmdHis');
         }
 
+        $uncompressedSize = strlen($fc);
         $fc = gzcompress($fc);
         $this->_put('/Length ' . strlen($fc));
-        $this->_put(sprintf('/Params <</ModDate (D:%s)>>', $md));
+        $this->_put(sprintf('/Params <</ModDate (D:%s) /Size %d>>', $md, $uncompressedSize));
         $this->_put('>>');
         $this->_putstream($fc);
         $this->_put('endobj');
